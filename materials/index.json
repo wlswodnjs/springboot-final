@@ -1,0 +1,209 @@
+[
+  {
+    "id": "s1",
+    "title": "Ch01 스프링부트 프로젝트 만들기",
+    "url": "https://app.notion.com/p/acd0005242968238a18781baed7e5e42?pvs=204",
+    "chars": 7921,
+    "code": 2,
+    "images": 4,
+    "sha256": "8b0ecbabd0dd90e269d7e3a91d981ebebabf83d3fc06f3f1eb9708ad6d22957c"
+  },
+  {
+    "id": "s2",
+    "title": "Ch02 스프링부트 시작하기",
+    "url": "https://app.notion.com/p/c6200052429683f6a98a81d7a5d412b3?pvs=204",
+    "chars": 10897,
+    "code": 11,
+    "images": 2,
+    "sha256": "dbdc90af1318400f7d1983e572a558f9f48f489fdffe4b8f533264c6889827b3"
+  },
+  {
+    "id": "s3",
+    "title": "Ch03 스프링부트 구조 이해하기",
+    "url": "https://app.notion.com/p/c3d0005242968302811701de178435e4?pvs=204",
+    "chars": 4593,
+    "code": 8,
+    "images": 0,
+    "sha256": "5dafb211340ad43c697ebc25b765e46b68572ad12d844de576f4aa50f4d28a3f"
+  },
+  {
+    "id": "s4",
+    "title": "Ch04 테스트 코드",
+    "url": "https://app.notion.com/p/3b0000524296837db4ec811a7a3676bc?pvs=204",
+    "chars": 13649,
+    "code": 14,
+    "images": 1,
+    "sha256": "cf81a17a377759e43bfbe081fb23a34b0afbd971077f7649940daa567aded09f"
+  },
+  {
+    "id": "s5",
+    "title": "Ch05 블로그 API",
+    "url": "https://app.notion.com/p/3e30005242968011b4b3e3cd0a1b3957?pvs=204",
+    "chars": 21536,
+    "code": 28,
+    "images": 4,
+    "sha256": "4abce96c20f5c8750e33946f896f1fa1388b3753210a78c991f9ecfa03904981"
+  },
+  {
+    "id": "s6",
+    "title": "Ch06 블로그 화면 구성하기",
+    "url": "https://app.notion.com/p/3fa00052429680928ae8c850ae1e35de?pvs=204",
+    "chars": 14893,
+    "code": 23,
+    "images": 0,
+    "sha256": "2cd77d16206ed452b39856ca8a838949c176f9b18beb69e7539cb8341b6f82cb"
+  },
+  {
+    "id": "s7",
+    "title": "Ch07. 애플리케이션 설정과 검사",
+    "url": "https://app.notion.com/p/4250005242968055b52ef5fe421b82a8?pvs=204",
+    "chars": 11249,
+    "code": 22,
+    "images": 3,
+    "sha256": "e1f408a7082910f62a2488800b0e30ff8376c8774ba9cdb7eb989cd47bb5e353"
+  },
+  {
+    "id": "s8",
+    "title": "Ch08. 스프링 시큐리티",
+    "url": "https://app.notion.com/p/42500052429680c6ac7cff3179f7a79e?pvs=204",
+    "chars": 17672,
+    "code": 13,
+    "images": 2,
+    "sha256": "96a3f56a25abfbf5d0f401e63fd5323def95b9e3d5e1681e51e12628bf571bb0"
+  },
+  {
+    "id": "s9",
+    "title": "Ch09. JWT로 로그인/로그아웃 구현",
+    "url": "https://app.notion.com/p/42500052429680c2bb5bd90e4dbe18cf?pvs=204",
+    "chars": 24921,
+    "code": 18,
+    "images": 6,
+    "sha256": "bc4a8dbc646decee10059bf87853f2e2868dad7d295c537ceb617b8c39565877"
+  },
+  {
+    "id": "s10",
+    "title": "Ch10. OAuth2로 로그인/로그아웃 구현",
+    "url": "https://app.notion.com/p/42500052429680fa9791e68a988d4419?pvs=204",
+    "chars": 34061,
+    "code": 31,
+    "images": 18,
+    "sha256": "e0f64f3b8da4e9e6cc88eaf60cc1b6af1429992ce86e04f67e184cf11a4bbc1f"
+  },
+  {
+    "id": "s11",
+    "title": "추가 과제 : 블로그에 작성자 · 조회수 · 제목 검색 붙이기",
+    "url": "https://app.notion.com/p/43500052429680178880cf7e3aebf153?pvs=204",
+    "chars": 3289,
+    "code": 4,
+    "images": 0,
+    "sha256": "818191b7fadd0ed42637d3f58bb46f028939f6aa3a2ff5bd516609e361beca78"
+  },
+  {
+    "id": "s12",
+    "title": "Ch11. MyBatis 사용하기",
+    "url": "https://app.notion.com/p/4350005242968064a08ee2d9da9de530?pvs=204",
+    "chars": 13396,
+    "code": 20,
+    "images": 0,
+    "sha256": "4872eb2e21627430435727ea1703d425ceb0d716e476a12fc6966c09f409260c"
+  },
+  {
+    "id": "j1",
+    "title": "Ch01 JPA 소개",
+    "url": "https://app.notion.com/p/ae500052429682169395812c6f8ebfd4?pvs=204",
+    "chars": 14129,
+    "code": 19,
+    "images": 12,
+    "sha256": "84a5c557fa8c8c8bd49b4a3d626a2ff483916e3dcc511bd8667dac7a532bb655"
+  },
+  {
+    "id": "j2",
+    "title": "Ch02 프로젝트 구성",
+    "url": "https://app.notion.com/p/63d00052429683ee879301156e7cfc14?pvs=204",
+    "chars": 18790,
+    "code": 20,
+    "images": 3,
+    "sha256": "2a8164f2ce3373eb6b52d5c75f3176f28165188d705766eddb16603219a390cb"
+  },
+  {
+    "id": "j3",
+    "title": "Ch03 영속성 관리",
+    "url": "https://app.notion.com/p/e7b00052429683cda7c081786ed327de?pvs=204",
+    "chars": 10572,
+    "code": 10,
+    "images": 13,
+    "sha256": "6cd029b2677978fa44d47f6bdbf56da09d4f4c2a23bef70f87908cad907b4728"
+  },
+  {
+    "id": "j4",
+    "title": "Ch04 엔티티 매핑",
+    "url": "https://app.notion.com/p/3e300052429680d98c83f4cf8f95549c?pvs=204",
+    "chars": 11109,
+    "code": 15,
+    "images": 1,
+    "sha256": "1d9a7a3576a4af185525796f09ca7f719c341c1a1b16750329426bbe77fb26c1"
+  },
+  {
+    "id": "j5",
+    "title": "Ch05 연관관계 매핑 기초",
+    "url": "https://app.notion.com/p/3ea000524296800396e3f9f607a3147c?pvs=204",
+    "chars": 19111,
+    "code": 25,
+    "images": 3,
+    "sha256": "4e248bbfb009ca4f741838c99bc9d4be8c1dd01a1ec636e3e3cd63cf192664da"
+  },
+  {
+    "id": "j6",
+    "title": "Ch06 다양한 연관관계 매핑",
+    "url": "https://app.notion.com/p/3fa0005242968026b306f9de8095b0b5?pvs=204",
+    "chars": 12281,
+    "code": 20,
+    "images": 13,
+    "sha256": "dbab8c84814bdf9748933ccbabbffa74f3457a9b7651244d54293c3fa11b8ea1"
+  },
+  {
+    "id": "j7",
+    "title": "Ch07. 고급 매핑",
+    "url": "https://app.notion.com/p/426000524296800797d2f0da972dadbb?pvs=204",
+    "chars": 18267,
+    "code": 36,
+    "images": 16,
+    "sha256": "71ff04705009b0ac4acbe3903b8ecf9fb6f486bc0f4b23f44099ddbcf3f002d7"
+  },
+  {
+    "id": "j8",
+    "title": "Ch08. 프록시와 연관관계",
+    "url": "https://app.notion.com/p/426000524296807d9ce0c0f6b27f18ed?pvs=204",
+    "chars": 18364,
+    "code": 29,
+    "images": 6,
+    "sha256": "1483734987adef3008f6f6984b0fd493f901661845b7c0af896e9a1efee35b17"
+  },
+  {
+    "id": "j9",
+    "title": "Ch09. 객체지향 쿼리 언어",
+    "url": "https://app.notion.com/p/42600052429680c0939dc9211ac8ed08?pvs=204",
+    "chars": 21639,
+    "code": 49,
+    "images": 3,
+    "sha256": "73bca208a9544bf726de33be0d00346ede0904b9df67ba887958a571f5054aa8"
+  },
+  {
+    "id": "j10",
+    "title": "Ch10. Spring Data JPA",
+    "url": "https://app.notion.com/p/426000524296803b80f1c7632c51e1ca?pvs=204",
+    "chars": 6574,
+    "code": 8,
+    "images": 2,
+    "sha256": "aca506cb63202c71cd082eb9158e397f68dd0af6b8a92506ccf2f0b95662589e"
+  },
+  {
+    "id": "j11",
+    "title": "Ch10 실전 예제: 쇼핑몰을 Spring Data JPA로 옮기기 (수행평가)",
+    "url": "https://app.notion.com/p/42600052429680099676f0dc69f9f2b0?pvs=204",
+    "chars": 4148,
+    "code": 5,
+    "images": 0,
+    "sha256": "2fdd52ea26642343dfd32c04269e667193452e2248b04c5cd86b0250d622865c"
+  }
+]

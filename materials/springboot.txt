@@ -1,0 +1,131 @@
+s1|브라우저에서 서버까지, 요청은 어디로 갈까?
+네트워크|도메인을 IP로 해석하면 목적지 호스트를 찾을 수 있다. 그 호스트에서 어떤 서비스가 요청을 받을지는 포트로 구분한다. HTTP와 HTTPS의 기본 포트는 각각 80과 443이다.
+데이터와 배포|RDB는 행과 열, 기본 키로 데이터를 관리한다. 스케일 업은 장비의 성능을 높이고, 스케일 아웃은 장비 수를 늘린다. CI는 변경을 통합하고 빌드와 테스트로 확인한다.
+호출의 주체|라이브러리는 내 코드가 필요할 때 호출한다. 프레임워크에서는 등록한 메서드를 정해진 시점에 호출해 준다. @Override는 재정의가 올바른지 컴파일러가 확인하게 한다.
+스케일 업은 한 장비의 성능을 높이고, 스케일 아웃은 장비 수를 늘린다. 카나리 배포는 소수의 트래픽부터 새 버전으로 옮긴다.
+groovy|plugins {\n    id 'java'\n}\ndependencies {\n    «implementation» 'org.springframework.boot:spring-boot-starter-web:3.1.3'\n}
+웹 스타터를 주 코드의 컴파일과 실행에 쓸 때 Gradle 구성 이름을 채우시오.|자바 플러그인부터 웹 의존성을 사용할 수 있게 되기까지 설명하시오.|java 플러그인이 컴파일 작업과 의존성 구성을 만든다.|implementation에 웹 스타터를 선언한다. 저장소 설정이 되어 있으면 Gradle이 연관 라이브러리까지 가져온다.|주 코드의 컴파일과 실행 시 라이브러리를 쓸 수 있다. 의존성 선언 자체가 서버를 시작하지는 않는다.
+새 버전을 일부 사용자에게 먼저 제공한 뒤 점차 확대하는 배포는?|카나리|롤링|블루그린|지속적 통합|단위 테스트|카나리는 일부 트래픽으로 반응을 확인한다. 롤링은 서버를 순차 교체하고 블루그린은 두 환경 사이에서 트래픽을 전환한다.
+110|IPv4는 32비트다.|localhost는 현재 기기를 가리킨다.|HTTPS의 기본 포트는 80이다.|IPv4는 8비트씩 네 묶음이다. 80은 HTTP, 443은 HTTPS에 대응한다.
+부모 메서드를 재정의했는지 컴파일러가 검사하게 하는 어노테이션은?|@Override|@Deprecated는 사용을 권장하지 않는 API를 표시하고 @SuppressWarnings는 경고를 억제한다.
+
+s2|누가 객체를 만들고 의존성을 연결할까?
+IoC와 DI|객체 생성과 연결을 컨테이너가 맡는 원리가 IoC다. 컨테이너가 의존 객체를 생성자나 필드로 전달하는 방식이 DI다. 이때 관리 대상 객체를 빈이라고 한다.
+부트 시작|@SpringBootApplication은 설정 클래스 선언, 컴포넌트 스캔, 자동 구성을 묶는다. 스타터는 의존성 묶음이고 자동 구성은 조건을 검사해 필요한 설정을 적용한다.
+공통 기능|AOP는 로깅처럼 여러 기능에 걸친 관심사를 분리한다. PSA는 구현 기술이 달라도 일관된 방식으로 접근할 수 있도록 추상화한다.
+자바 21의 record Item(String name, int price)는 juice.price()로 값을 읽는다. 일반 클래스의 getPrice()와 구분하자.
+java|@Component\npublic class B { }\n\n@Component\npublic class A {\n    @«Autowired»\n    private B b;\n}
+타입에 맞는 빈을 필드에 자동 주입하는 스프링 어노테이션 이름은?|두 클래스가 스캔 범위에 있고 B 빈이 하나라면 A가 B를 사용하는 과정은?|컴포넌트 스캔이 A와 B를 찾아 빈으로 등록한다.|컨테이너가 A를 생성하고 @Autowired가 붙은 필드의 타입을 확인한다.|타입이 맞는 B 빈을 주입하므로 A는 직접 new B()를 호출할 필요가 없다.
+@SpringBootApplication의 구성 요소로 자동 구성을 활성화하는 것은?|@EnableAutoConfiguration|@ComponentScan|@Repository|@Autowired|@RestController|스캔은 사용자가 선언한 컴포넌트를 찾는다. 자동 구성은 별도의 후보와 조건을 바탕으로 설정을 적용한다.
+101|빈의 생명주기를 컨테이너가 관리한다.|AOP는 의존성 주입의 다른 이름이다.|스타터는 관련 의존성을 묶는다.|AOP는 공통 관심사를 분리하고, DI는 의존 객체를 전달한다.
+이식 가능한 서비스 추상화를 나타내는 영문 약자는?|PSA|Portable Service Abstraction의 첫 글자를 따온 말이다.
+
+s3|GET /members는 어떤 계층을 지날까?
+세 계층|프레젠테이션 계층의 컨트롤러가 HTTP를 맡고 비즈니스 계층의 서비스가 처리 방법을 결정한다. 퍼시스턴스 계층의 리포지토리가 데이터에 접근한다.
+객체와 키|Member는 엔티티, id는 식별자다. JpaRepository<Member, Long>의 두 번째 인자는 id의 타입과 같아야 한다.
+응답 변환|@RestController에서 반환한 객체 목록은 메시지 변환기를 거쳐 JSON 배열로 전달된다. 결과가 비어 있으면 빈 배열이 된다.
+전체 조회인 findAll()과 특정 키 하나를 찾는 findById(id)를 구별한다. Optional은 해당 키가 없을 가능성을 나타낸다.
+java|@RestController\npublic class MemberController {\n    @Autowired MemberService memberService;\n\n    @«GetMapping»("/members")\n    public List<Member> getAllMember() {\n        return memberService.getAllMembers();\n    }\n}
+회원 목록을 GET 요청에 연결하는 전용 어노테이션 이름은?|교재의 data.sql을 실행한 후 /members를 호출하면 어떤 과정으로 응답이 오는가?|GET /members가 getAllMember()에 매핑된다.|MemberService.getAllMembers()가 MemberRepository.findAll()을 호출해 회원 세 명을 읽는다.|목록이 컨트롤러로 돌아오면 메시지 컨버터가 이를 JSON 배열로 직렬화한다.
+회원 주문의 수량과 가격을 기준으로 금액을 계산할 책임은 어느 계층에 있는가?|비즈니스|프레젠테이션|퍼시스턴스|정적 리소스|데이터베이스 드라이버|계산 규칙은 서비스에 둔다. 요청 형식과 저장 방식이 바뀌어도 재사용할 수 있다.
+011|templates에 빌드 플러그인을 선언한다.|DAO는 DB와 상호작용한다.|리포지토리는 퍼시스턴스 계층이다.|빌드 플러그인 선언 위치는 build.gradle이다. templates는 화면 템플릿을 보관한다.
+교재에서 서비스가 전체 회원을 읽기 위해 호출하는 리포지토리 메서드는?|findAll()|JpaRepository를 상속하면 직접 조회 구현을 작성하지 않아도 된다.
+
+s4|요청이 성공하고 응답 내용도 맞는지 어떻게 검증할까?
+준비와 검증|given에서 데이터를 준비하고 when에서 동작을 실행한다. then은 결과를 검증한다. JUnit이 테스트를 실행하고 AssertJ는 assertThat으로 시작하는 검증문을 제공한다.
+실행 순서|기본 수명주기에서는 static @BeforeAll이 한 번 실행되고 각 테스트가 @BeforeEach와 @AfterEach 사이에 실행된다. 끝에는 static @AfterAll이 한 번 실행된다.
+통합 테스트|@SpringBootTest로 컨텍스트를 만들고 @AutoConfigureMockMvc로 MVC 요청을 테스트한다. 컨텍스트를 재사용하면 같은 인메모리 DB를 공유할 수 있어 데이터 정리가 필요하다.
+상태 코드가 200이어도 본문 값이 틀리면 테스트는 실패한다. 배열 첫 원소의 인덱스는 0이다.
+java|ResultActions result = mvc.perform(get("/members")\n    .accept(MediaType.APPLICATION_JSON));\nresult.andExpect(status().isOk())\n      .andExpect(«jsonPath»("$[0].name").value("name1"));
+JSON 경로로 필드를 추출하는 MockMvc 메서드를 채우시오.|응답 코드가 200이고 첫 회원의 이름이 name2라면 어떤 검증이 실패하는가?|perform이 GET 요청을 보내며 accept로 원하는 응답 형식을 JSON으로 지정한다.|isOk()는 상태가 200이므로 통과한다.|$[0].name은 첫 원소의 name이다. name2와 기대값 name1이 달라 두 번째 검증이 실패한다.
+각 테스트 직후에 리포지토리 데이터를 정리할 때 쓸 어노테이션은?|@AfterEach|@AfterAll|@BeforeAll|@DisplayName|@Test|@AfterAll은 전체 종료 후 한 번만 실행되므로 중간 테스트 간 데이터 간섭을 막지 못한다.
+101|isCreated()는 201을 검증한다.|accept는 요청 본문의 데이터 형식을 설정한다.|Mockito는 테스트 대역을 만들 수 있다.|요청 본문 형식은 contentType으로 정한다. accept는 원하는 응답 형식이다.
+컨트롤러가 뷰 이름 대신 응답 본문을 반환하도록 @Controller와 함께 쓸 어노테이션은?|@ResponseBody|클래스 수준에서 두 어노테이션을 합친 것이 @RestController다.
+
+s5|글 한 건이 JSON에서 엔티티로 바뀌는 과정은?
+자원과 행위|URI는 자원을 표현하고 HTTP 메서드가 행위를 나타낸다. 교재 구현은 /api/articles에 POST로 등록하고 /api/articles/{id}에 GET·PUT·DELETE를 보낸다.
+요청과 응답|@RequestBody는 본문을 요청 DTO로 역직렬화한다. @PathVariable은 경로 값을 읽는다. 응답 DTO로 공개할 필드를 고르고 ResponseEntity로 상태 코드와 본문을 결정한다.
+저장과 수정|등록은 toEntity()와 builder로 Article을 만들어 save한다. 수정은 트랜잭션 안에서 찾아 update로 필드를 바꾸면 변경 감지로 반영된다.
+테스트에서 ObjectMapper.writeValueAsString은 객체를 JSON으로 직렬화한다. 컨트롤러의 요청 변환과 방향이 반대다.
+java|@PostMapping("/api/articles")\npublic ResponseEntity<Article> addArticle(\n        @«RequestBody» AddArticleRequest request) {\n    Article saved = blogService.save(request);\n    return ResponseEntity.status(HttpStatus.CREATED).body(saved);\n}
+JSON 요청 본문을 AddArticleRequest와 연결하는 어노테이션은?|등록 요청의 입력, 저장, 응답을 순서대로 설명하시오.|POST의 JSON 본문을 AddArticleRequest로 변환한다.|서비스가 request.toEntity()로 Article을 만들고 리포지토리의 save로 저장한다.|생성된 Article을 응답 본문에 넣어 201 Created로 돌려준다.
+등록 API 테스트에서 저장 결과와 함께 확인할 상태 코드는?|201|200|400|404|500|컨트롤러가 CREATED를 지정한다. 정상 조회 응답 200과 구별한다.
+010|REST에서는 URL에 동사를 반드시 쓴다.|DTO는 계층 사이에 데이터를 전달한다.|@PathVariable은 JSON 본문을 읽는다.|URL은 자원을 나타내고 동작은 메서드로 표현한다. 경로 변수와 요청 본문은 출처가 다르다.
+트랜잭션 안에서 수정한 영속 객체의 변화를 찾아 UPDATE를 만드는 기능은?|변경 감지/dirty checking|커밋 전 플러시에서 관리 중인 엔티티와 원래 상태를 비교한다.
+
+s6|서버가 만든 데이터를 HTML의 어느 위치에 넣을까?
+모델과 뷰|@Controller가 Model.addAttribute로 데이터를 넣고 뷰 이름을 반환하면 templates 아래의 HTML에 타임리프가 값을 채운다.
+표현식|${…}는 변수, *{…}는 th:object의 선택 대상, @{…}는 URL, #{…}는 메시지다. th:each로 반복하고 th:if와 th:unless로 조건을 처리한다.
+화면 동작|/new-article에 선택적 id가 오면 기존 글을 불러오고 없으면 빈 DTO를 전달한다. 프런트의 버튼 이벤트가 수정은 PUT, 생성은 POST, 삭제는 DELETE를 호출한다.
+@EnableJpaAuditing과 @EntityListeners(AuditingEntityListener.class)를 같이 확인한다. data.sql의 NOW()로 넣은 시각만 보인다면 새 글에서 리스너가 빠졌을 수 있다.
+html|<div th:«each»="item : ${articles}">\n    <h5 th:text="${item.title}"></h5>\n    <a th:href="@{/articles/{id}(id=${item.id})}">보러 가기</a>\n</div>
+articles의 원소마다 div를 만드는 타임리프 속성을 완성하시오.|글이 두 개이고 첫 글의 id가 7이라면 렌더링 결과와 클릭 후 동작은?|컨트롤러가 전달한 articles에서 원소를 하나씩 item에 대입해 div 두 개를 만든다.|각 제목을 th:text에 넣고 첫 링크는 /articles/7로 만든다.|첫 링크를 누르면 상세 컨트롤러가 id로 글을 조회하고 상세 DTO를 모델에 담아 화면을 반환한다.
+th:object로 선택한 person의 name을 읽는 선택 변수 표현식은?|*{name}|#{name}|@{name}|${name}|%{name}|별표 표현식은 선택한 객체를 기준으로 평가한다. ${name}은 별도 변수 name을 찾는다.
+111|th:unless는 조건이 거짓일 때 표시한다.|th:href로 링크를 만든다.|th:with는 지역 변수를 지정할 수 있다.|조건을 반전할 때 unless, 링크에는 href, 템플릿 안의 임시 변수에는 with를 사용한다.
+엔티티가 처음 저장된 시각을 기록하는 Spring Data 어노테이션은?|@CreatedDate|수정 시각을 관리하는 @LastModifiedDate와 구분한다.
+
+s7|같은 설정 키에 값이 여러 개라면 무엇이 주입될까?
+설정 우선순위|Environment는 여러 출처를 우선순위에 따라 조회한다. 교재의 일반 실행 예에서 명령줄 인수가 OS 환경 변수와 application.properties보다 우선한다. 테스트 전용 설정은 별도로 확인한다.
+하나와 묶음|@Value는 개별 값을 주입한다. @ConfigurationProperties는 prefix 아래 여러 값을 객체에 바인딩한다. 스캔으로 등록하거나 외부 클래스라면 @Bean 메서드에 붙일 수 있다.
+진단|--debug로 자동 구성 조건의 일치·불일치·무조건 적용 항목을 본다. Actuator의 health는 상태, mappings는 요청 매핑, conditions는 조건, loggers는 로깅 수준을 다룬다.
+${…}는 속성 자리표시자이고 #{…}는 SpEL 표현식이다. 기본값 안에서 또 다른 미정의 속성을 참조하면 빈 초기화가 실패할 수 있다.
+java|@RestController\npublic class GreetingController {\n    @«Value»("${greeting-name:test}")\n    private String name;\n\n    @GetMapping("/greeting")\n    public String getGreeting() { return name; }\n}
+개별 속성값을 주입하는 어노테이션을 완성하시오.|파일에 greeting-name=Daelim이 있고 --greeting-name=Jin으로 실행했다. 응답과 두 설정을 모두 없앴을 때의 차이는?|컨트롤러 빈을 만들 때 greeting-name을 Environment에서 찾는다.|명령줄 값이 파일 값보다 우선하므로 name에 Jin이 들어가고 GET /greeting은 Jin을 반환한다.|다른 출처에도 키가 없다면 콜론 뒤 기본값 test를 주입한다.
+자동 구성의 적용 조건을 실행 중인 앱에서 확인할 경로는?|/actuator/conditions|/actuator/metrics|/actuator/mappings|/actuator/beans|/actuator/health|conditions는 조건 평가를, beans는 생성된 빈을, mappings는 엔드포인트 매핑을 보여 준다.
+011|@Value는 항상 설정 파일만 읽는다.|@ConfigurationProperties는 접두어로 묶을 수 있다.|loggers는 로깅 수준을 다룬다.|명령줄과 환경 변수도 설정 출처다. 노출한 loggers 엔드포인트에서 로그 수준을 조회하거나 변경할 수 있다.
+@ConfigurationProperties가 붙은 클래스를 찾아 등록하기 위해 메인 클래스에 붙인 어노테이션은?|@ConfigurationPropertiesScan|Greeting처럼 속성을 담는 클래스를 스캔한다. 제3자 클래스는 @Bean 메서드에 직접 바인딩할 수 있다.
+
+s8|이메일로 로그인한 사용자가 글 목록을 볼 수 있는 이유는?
+인증과 인가|인증은 신원을 확인하고 인가는 해당 사용자에게 자원 접근 권한이 있는지 판단한다. 요청은 컨트롤러에 도착하기 전에 보안 필터 체인을 지난다.
+폼 로그인|UsernamePasswordAuthenticationFilter가 입력을 읽고 AuthenticationManager에 인증을 맡긴다. Provider는 UserDetailsService로 사용자를 찾고 비밀번호를 검증한다.
+접근 규칙|requestMatchers로 경로를 고르고 permitAll로 공개한다. 나머지는 anyRequest().authenticated()로 인증을 요구한다. 로그아웃은 교재 설정에서 LogoutFilter가 먼저 처리한다.
+로그인 폼의 name은 username이지만 사용자가 넣을 값은 이메일이다. 교재의 User.getUsername()이 email을 반환한다.
+java|@Service\n@RequiredArgsConstructor\npublic class UserDetailService implements UserDetailsService {\n    private final UserRepository userRepository;\n    public UserDetails «loadUserByUsername»(String email) {\n        return userRepository.findByEmail(email)\n            .orElseThrow(() -> new UsernameNotFoundException(email));\n    }\n}
+UserDetailsService에서 재정의할 메서드 이름을 채우시오.|로그인 폼을 전송한 뒤 이 메서드의 역할과 성공·실패 경로를 설명하시오.|필터가 폼에서 이메일과 비밀번호를 읽어 인증 관리자에게 전달하고 Provider가 사용자 조회를 요청한다.|findByEmail로 UserDetails 구현체를 찾는다. 없으면 UsernameNotFoundException을 던진다.|등록된 사용자의 비밀번호 검증까지 성공하면 인증 객체가 SecurityContext에 저장되고 이후 인가에 사용된다.
+인증된 회원이 관리자 화면에 접근할 권한이 있는지 판단하는 절차는?|인가|인증|직렬화|로그아웃|의존성 주입|신원을 확인한 뒤 자원별 허용 여부를 판단하는 절차가 인가다.
+100|permitAll은 로그인 전에도 접근을 허용한다.|getAuthorities는 비밀번호를 반환한다.|isAccountNonLocked가 true이면 계정이 잠겼다.|getAuthorities는 권한 목록이다. NonLocked가 true인 계정은 잠기지 않았다.
+현재 인증 정보인 Authentication을 담는 컨텍스트의 이름은?|SecurityContext|SecurityContextHolder를 통해 현재 컨텍스트를 얻는다.
+
+s9|유효한 JWT가 요청의 인증 정보로 바뀌는 과정은?
+세 부분|서명된 JWT의 헤더는 typ·alg, 페이로드는 클레임, 서명은 위변조 검증에 쓰인다. iss는 발급자, sub는 주체, exp는 만료, iat는 발급 시각이다. 서명만으로 내용이 숨겨지지는 않는다.
+필터|Authorization에서 Bearer와 뒤의 공백을 떼고 토큰을 검증한다. 유효하면 Authentication을 설정한다. 이 장에서 만든 필터를 다음 장에서 체인에 등록한다.
+재발급|액세스 토큰은 API 요청에 쓰고 리프레시 토큰은 재발급에 쓴다. POST /api/token에서 유효성 검증과 DB 조회를 거쳐 해당 사용자에게 새 액세스 토큰을 발급한다.
+무상태 인증을 사용해도 교재는 재발급 관리를 위해 리프레시 토큰을 DB에 저장한다. private claim도 암호화가 보장되는 값은 아니다.
+java|String token = getAccessToken(request.getHeader("Authorization"));\nif (tokenProvider.validToken(token)) {\n    Authentication auth = tokenProvider.getAuthentication(token);\n    SecurityContextHolder.getContext().«setAuthentication»(auth);\n}\nfilterChain.doFilter(request, response);
+검증된 Authentication을 현재 컨텍스트에 저장할 메서드를 채우시오.|토큰이 유효한 경우와 만료된 경우를 비교하고 다음 필터의 실행 여부를 설명하시오.|헤더에서 Bearer 접두어를 제거해 토큰을 꺼내고 서명과 만료 등을 검증한다.|유효하면 인증 객체를 만들어 현재 컨텍스트에 넣는다. 만료되면 이 블록을 건너뛴다.|doFilter는 조건문 밖이므로 두 경우 모두 다음 단계로 간다. 보호된 자원 접근은 이후 인가 규칙이 결정한다.
+토큰이 효력을 갖기 시작하는 시각을 나타내는 클레임은?|nbf|iat|exp|aud|jti|nbf는 Not Before다. iat는 발급 시각, exp는 만료 시각, aud는 대상, jti는 고유 식별자다.
+110|헤더의 alg는 알고리즘을 나타낸다.|서명 검증으로 변조 여부를 검사한다.|리프레시 토큰을 모든 글 조회의 인증 수단으로 쓴다.|일반 API에는 액세스 토큰을 보낸다. 리프레시 토큰은 새 액세스 토큰이 필요할 때 쓴다.
+교재에서 한 요청의 필터 처리를 구현하기 위해 TokenAuthenticationFilter가 상속하는 클래스는?|OncePerRequestFilter|doFilterInternal을 재정의하여 토큰 검증과 다음 필터 호출을 작성한다.
+
+s10|구글 로그인 이후 블로그는 어떤 토큰을 사용할까?
+권한 부여 코드|사용자가 동의하면 인증 서버가 등록된 redirect_uri로 코드를 보낸다. 클라이언트가 코드를 토큰으로 교환하고 허용된 범위의 사용자 정보를 가져온다. 구글 토큰과 블로그 JWT는 발급 주체가 다르다.
+로그인 성공|OAuth2UserCustomService가 사용자 정보를 저장하거나 갱신한다. 성공 핸들러가 14일짜리 리프레시 토큰을 DB와 쿠키에 기록하고 2시간짜리 액세스 토큰을 리디렉션으로 전달한다.
+재시도와 로그아웃|token.js가 access_token을 저장한다. article.js는 401이면 /api/token에서 재발급 후 재시도한다. 로그아웃은 DB와 쿠키의 리프레시 토큰, 브라우저의 액세스 토큰을 정리한다.
+로그아웃으로 리프레시 토큰을 삭제해도 이미 발급한 액세스 토큰은 만료 전까지 유효할 수 있다.
+java|String refreshToken = tokenProvider.generateToken(user,\n    REFRESH_TOKEN_DURATION);\nsaveRefreshToken(user.getId(), refreshToken);\n«addRefreshTokenToCookie»(request, response, refreshToken);\nString accessToken = tokenProvider.generateToken(user,\n    ACCESS_TOKEN_DURATION);
+교재의 성공 핸들러에서 리프레시 토큰을 쿠키에 넣는 도우미 메서드 이름은?|로그인 성공 직후 코드가 만든 두 토큰이 어디에 남고 언제 사용되는지 설명하시오.|리프레시 토큰을 생성하고 사용자 ID로 DB의 기존 값을 갱신하거나 새로 저장한다.|브라우저 쿠키에도 리프레시 토큰을 넣어 액세스 토큰 재발급 때 사용한다.|액세스 토큰을 만들어 리디렉션으로 넘긴다. token.js가 localStorage에 저장하고 API 요청의 Authorization 헤더에 사용한다.
+권한 부여 코드 방식에서 최초 승인 요청에 넣는 response_type 값은?|code|authorization_code|refresh_token|Bearer|client_secret|승인 요청은 response_type=code를 쓴다. 코드를 토큰으로 교환할 때 grant_type=authorization_code를 쓴다.
+101|scope는 요청할 권한 범위다.|.gitignore는 과거 커밋의 키까지 없앤다.|리소스 오너는 자기 정보의 사용을 허용한다.|이미 저장된 이력은 무시 규칙으로 지워지지 않는다. 노출된 키는 교체해야 한다.
+교재에서 JWT 로그아웃 시 DELETE 요청을 보내는 API 경로는?|/api/refresh-token|액세스 토큰으로 사용자를 확인한 뒤 DB의 리프레시 토큰과 쿠키를 제거한다.
+
+s11|작성자·조회수·제목 검색은 어디에서 처리할까?
+작성자|글 등록 시 Principal.getName()에서 로그인한 이메일을 가져온다. 저장된 author를 API용 응답 DTO와 화면용 ArticleViewResponse에 모두 담는다.
+조회수|새 글은 0으로 시작한다. 상세 화면 GET /articles/{id}에서만 1을 더한다. 초기 SQL에도 NOT NULL인 view_count를 채워야 한다.
+검색|목록 화면과 API 모두 선택적 keyword를 받는다. 검색어가 없거나 비었으면 전체, 있으면 findByTitleContaining으로 제목의 앞·중간·끝을 검색한다.
+조회 API와 상세 화면에서 같은 증가 메서드를 쓰면 확인용 GET 요청까지 집계될 수 있다. 조회와 증가의 호출 경로를 구분한다.
+java|@«Transactional»\npublic Article findAndCount(long id) {\n    Article article = findById(id);\n    article.increaseViewCount();\n    return article;\n}
+서비스를 외부에서 호출할 때 조회부터 수정까지 한 트랜잭션으로 묶는 어노테이션은?|새 글의 상세 화면을 순차적으로 두 번 열고 API로 값을 확인한다. save 없이 어떤 결과가 나오는가?|새 글의 viewCount는 0이다. 상세 화면의 서비스가 영속 엔티티를 찾아 1을 더한다.|각 요청의 트랜잭션 커밋 전 변경 감지가 값을 DB에 반영하므로 두 번째 요청 후에는 2다.|조회 API는 증가시키지 않고 DTO로 현재 값 2를 반환한다.
+제목 내부 어느 위치든 검색어를 포함하는 글을 찾을 메서드는?|findByTitleContaining|findByTitle|findByTitleStartingWith|findByTitleEndingWith|findByContentContaining|Containing은 부분 일치다. 검색 대상 속성도 title인지 확인한다.
+011|작성자는 요청 JSON의 이메일을 그대로 신뢰한다.|상세 화면에 작성자를 출력해야 한다.|keyword가 없으면 전체를 조회한다.|작성자는 서버가 확인한 로그인 정보에서 얻는다. 화면과 API의 응답에 모두 반영한다.
+교재의 글 등록 컨트롤러에서 Principal로부터 작성자 이메일을 얻는 메서드는?|getName()|principal.getName()을 서비스에 전달하고 엔티티를 만들 때 author에 넣는다.
+
+s12|UserMapper의 호출은 어떤 SQL과 연결될까?
+SQL 매퍼|MyBatis에서는 개발자가 SQL을 작성한다. @Mapper 인터페이스가 호출 창구가 되고 매퍼 XML의 namespace는 인터페이스 전체 이름, id는 메서드 이름에 맞춘다.
+입력과 출력|#{id}는 SQL에 전달할 값을 바인딩한다. resultType은 조회 행을 옮길 자바 타입이다. 서비스가 매퍼를 호출하고 컨트롤러가 결과를 응답한다.
+동적 SQL|if는 조건별로 추가하고 choose는 일치한 분기 하나를 고른다. where는 조건이 있을 때 WHERE를 붙이고 set은 UPDATE 대입 목록을 정리한다. foreach는 IN 목록을 만든다.
+조건을 하나도 주지 않으면 where가 사라져 전체 행을 읽을 수 있다. 두 개의 if가 모두 참인 상황과 choose의 첫 일치 분기를 구분하자.
+xml|<select id="findByCondition" resultType="org.example.ch11.User">\n    SELECT * FROM users\n    <«where»>\n        <if test="name != null">name = #{name}</if>\n        <if test="email != null">AND email = #{email}</if>\n    </where>\n</select>
+조건이 있을 때만 WHERE를 붙이고 맨 앞의 AND를 정리하는 태그는?|name은 null이고 email만 전달된 경우와 두 값이 모두 null인 경우의 SQL을 설명하시오.|name 조건은 거짓이므로 SQL에 붙지 않는다.|email이 있으면 두 번째 조건이 남는다. where가 앞의 AND를 제거해 WHERE email = ?가 되고 전달값이 바인딩된다.|두 값이 모두 null이면 조건이 없어 SELECT * FROM users만 실행된다.
+매퍼 인터페이스의 메서드 이름에 맞춰야 하는 XML 속성은?|id|namespace|resultType|collection|separator|namespace는 인터페이스, id는 그 안의 메서드와 연결한다. resultType은 반환할 행의 타입이다.
+110|foreach의 separator는 항목 구분자다.|otherwise는 일치한 when이 없을 때 사용한다.|MyBatis는 엔티티 변경을 자동 감지해 UPDATE한다.|MyBatis에서는 갱신 SQL을 정의하고 해당 매퍼 메서드를 호출한다.
+동적 UPDATE에서 SET을 붙이고 마지막 쉼표를 처리하는 태그 이름은?|set|수정할 필드마다 if를 두고 set으로 감싸면 대입 목록을 정리할 수 있다.

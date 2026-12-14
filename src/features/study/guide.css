@@ -1,0 +1,323 @@
+.exam-guide {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.77;
+}
+.exam-guide .lesson-question h2 {
+  font-size: clamp(21px, 2.2vw, 27px);
+  letter-spacing: -0.035em;
+}
+.lesson-question p {
+  color: var(--text);
+  margin: 10px 0 20px;
+  font-size: 1.05em;
+}
+.exam-guide nav,
+.lesson-samples {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.exam-guide nav a,
+.lesson-samples button {
+  background: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 550;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.exam-guide nav b {
+  margin-right: 6px;
+  color: var(--primary);
+}
+.exam-guide nav a:hover,
+.lesson-samples button:hover,
+.lesson-samples [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--primary);
+}
+.lesson-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(20px, 2vw, 24px);
+  margin: 42px 0 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.lesson-heading span {
+  color: var(--primary);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.exam-guide dl > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 21%) minmax(0, 1fr);
+  gap: 18px;
+  padding: 12px 0;
+}
+.exam-guide dl dt {
+  margin: 2px 0 0;
+}
+.exam-guide :is(p, dd) code {
+  font-size: 0.91em;
+  letter-spacing: 0;
+  color: var(--foreground);
+  font-weight: 550;
+}
+.exam-guide h3 {
+  font-size: 18px;
+}
+.lesson-flow li {
+  padding: 0 0 28px 24px;
+  border-left: 2px solid var(--border);
+  position: relative;
+  margin-left: 5px;
+}
+.lesson-flow li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.lesson-flow li:before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  position: absolute;
+  border-radius: 50%;
+  background: var(--primary);
+  top: 7px;
+  left: -6px;
+}
+.lesson-flow p {
+  margin-top: 7px;
+}
+.exam-guide .tip {
+  padding: 12px 16px;
+  background: var(--accent);
+  border-radius: 12px;
+  font-size: 15px;
+  margin: 12px 0 6px;
+}
+.tip strong,
+.lesson-more,
+.lesson-review b {
+  color: var(--primary);
+  margin-right: 5px;
+}
+.lesson-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.lesson-more:hover {
+  text-decoration: underline;
+}
+.lesson-help {
+  font-size: 15px;
+  color: var(--muted-foreground);
+  margin: 14px 0;
+}
+.lesson-samples {
+  margin: 16px 0;
+}
+.exam-guide summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.exam-guide summary svg {
+  margin-left: auto;
+  flex: none;
+}
+.exam-guide details[open] summary svg {
+  transform: rotate(180deg);
+}
+.lesson-solution {
+  background: var(--muted);
+  border-radius: 14px;
+  padding: 14px 18px;
+}
+.lesson-solution summary {
+  font-weight: 600;
+}
+.lesson-review {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+}
+.lesson-review details {
+  margin-top: 10px;
+}
+.lesson-review summary span {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  flex: none;
+}
+.lesson-review details p {
+  font-size: 16px;
+  margin-top: 10px;
+}
+@media (max-width: 675px) {
+  .exam-guide nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .exam-guide nav a {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .exam-guide dl > div {
+    display: block;
+  }
+  .exam-guide dl dt {
+    margin: 0 0 5px;
+  }
+  .lesson-heading {
+    margin: 26px 0 14px;
+    padding-top: 22px;
+  }
+  .lesson-flow li {
+    padding-left: 15px;
+  }
+  .lesson-review summary {
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .lesson-review summary span {
+    width: 100%;
+  }
+  .lesson-review summary svg {
+    display: none;
+  }
+}
+
+.exam-guide .lesson-question {
+  border-left: 3px solid var(--primary);
+  padding-left: 18px;
+  margin-bottom: 24px;
+}
+.exam-guide .lesson-question p {
+  margin: 8px 0 0;
+  line-height: 1.65;
+  font-size: 17px;
+}
+.exam-guide .lesson-heading {
+  margin-top: 32px;
+  padding-top: 25px;
+  text-wrap: balance;
+}
+.exam-guide .lesson-heading:first-of-type {
+  border: 0;
+  margin-top: 28px;
+  padding-top: 0;
+}
+.exam-guide .focus-list {
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+}
+.exam-guide .focus-list > div {
+  padding: 18px 20px;
+  gap: 20px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.focus-list > div + div {
+  border-top: 1px solid var(--border);
+}
+.exam-guide .focus-list dt {
+  color: var(--primary);
+  font-size: 16px;
+  margin-top: 1px;
+}
+.focus-example {
+  margin-top: 7px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
+.exam-guide .focus-example code {
+  color: var(--text);
+}
+.lesson-basics {
+  margin-top: 10px;
+}
+.exam-guide .lesson-basics summary {
+  padding: 9px 0;
+  justify-content: flex-start;
+  font-size: 15px;
+  color: var(--primary);
+  font-weight: 550;
+}
+.exam-guide .lesson-basics summary svg {
+  margin-left: 0;
+}
+.lesson-basics dl {
+  font-size: 16px;
+  padding: 6px 18px;
+  border-radius: 14px;
+  background: var(--muted);
+}
+.lesson-flow > li > p {
+  line-height: 1.77;
+  font-size: 16px;
+}
+.topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.topic-links .reader-related {
+  display: contents;
+}
+.topic-links .reader-related > div {
+  order: 2;
+}
+.topic-links .reader-related > button {
+  justify-content: flex-start;
+}
+.lesson-flow .topic-links .reader-related li {
+  border: 0;
+  padding: 0;
+}
+.lesson-heading:target,
+.lesson-flow li:target > h3 {
+  color: var(--primary);
+}
+.exam-guide .lesson-solution .essay-key li:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 675px) {
+  .exam-guide .focus-list > div {
+    padding: 15px;
+    font-size: 15.5px;
+  }
+  .exam-guide .focus-list dt {
+    margin: 0 0 6px;
+  }
+  .exam-guide .lesson-question {
+    padding-left: 13px;
+  }
+  .exam-guide .lesson-question p {
+    font-size: 16px;
+  }
+  .exam-guide .lesson-heading {
+    margin-top: 24px;
+    padding-top: 20px;
+    gap: 9px;
+  }
+  .exam-guide .lesson-heading:first-of-type {
+    padding-top: 0;
+  }
+  .lesson-flow > li > p {
+    font-size: 15.5px;
+  }
+  .topic-links {
+    gap: 0 12px;
+  }
+}

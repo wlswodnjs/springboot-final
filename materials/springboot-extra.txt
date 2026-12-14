@@ -1,0 +1,83 @@
+s7
+자동 구성 보고서의 Negative matches에서 알 수 있는 내용은?|조건이 만족되지 않아 제외된 구성과 이유|정상 등록된 빈의 전체 목록|API별 평균 응답 시간|무조건 적용되는 구성|스레드별 스택 정보|후보가 있어도 필요한 클래스나 빈 등의 조건이 맞지 않으면 자동 구성에서 제외된다.
+java|외부 라이브러리의 Droid 객체에 droid.id와 droid.description을 바인딩하려고 한다. 속성 이름을 채우시오.|@Bean\n@ConfigurationProperties(«prefix» = "droid")\npublic Droid createDroid() {\n    return new Droid();\n}|prefix 아래의 속성들이 반환된 빈의 대응하는 프로퍼티로 바인딩된다.
+설정 출처의 우선순위에 대해 옳은 것만 고르시오.|101|일반 실행에서 명령줄 값은 파일의 같은 키를 재정의할 수 있다.|OS 환경 변수는 항상 명령줄 인수보다 우선한다.|setDefaultProperties로 지정한 값은 다른 출처에서 재정의할 수 있다.|교재의 우선순위에서 명령줄은 OS 환경 변수보다 앞서고 기본 속성은 가장 뒤에 있다.
+실행 중인 앱의 요청 경로와 처리 메서드 매핑을 확인하려 한다. 노출된 Actuator 엔드포인트의 전체 경로는?|/actuator/mappings|mappings가 요청과 핸들러의 연결을 보여 준다. beans는 등록된 빈의 목록을 보여 준다.
+properties|greeting-name만 삭제하면 왜 컨트롤러 빈을 만들지 못할 수 있는가? 다른 설정 출처는 없으며 @Value로 greeting-coffee를 주입한다.|greeting-name=Daelim\ngreeting-coffee=${greeting-name} likes Americano|삭제 전에는 내부 참조가 Daelim으로 치환된다.|삭제 후에도 greeting-coffee 키가 남아 있으므로 해당 문자열을 해석하려 한다.|내부 greeting-name에 기본값이 없어 해석에 실패한다. ${greeting-name:Guest}처럼 내부 참조에 기본값을 지정할 수 있다.
+
+s7
+실행 중인 앱에 등록된 모든 빈을 확인할 때 사용할 엔드포인트는?|/actuator/beans|/actuator/health|/actuator/heapdump|/actuator/loggers|/actuator/metrics|beans는 컨테이너에 등록된 빈 정보를 제공한다. heapdump는 힙 분석 자료다.
+properties|Actuator의 health와 info만 웹에 노출할 때 설정 키의 마지막 단어는?|management.endpoints.web.exposure.«include»=health,info|include는 웹에 노출할 엔드포인트 ID 목록이다. 세부 정보 표시 여부는 별도 설정이다.
+로그 수준과 진단 기능에 대해 옳은 것을 고르시오.|011|INFO 수준에서 TRACE 메시지도 출력된다.|--debug로 자동 구성 조건 보고서를 볼 수 있다.|health의 세부 정보 표시 여부를 별도로 설정할 수 있다.|TRACE는 INFO보다 더 세밀한 로그 수준이다. 디버그 보고서와 health 응답은 서로 다른 진단 수단이다.
+자동 구성 보고서에서 별도의 조건 없이 적용되는 클래스의 분류명을 영어로 쓰시오.|Unconditional classes|Positive matches는 조건을 충족한 구성, Negative matches는 충족하지 못한 구성을 뜻한다.
+java|이 패키지의 유효 로그 레벨이 INFO에서 TRACE로 바뀌었다. 변경 전후의 출력과 반환값을 설명하시오. 별도 출력 필터는 없다.|@GetMapping("/coffee")\npublic String getNameAndCoffee() {\n    log.trace("커피 조회");\n    log.info("요청 처리");\n    return coffee;\n}|INFO일 때 요청 처리만 로그에 남는다.|TRACE로 바꾸면 커피 조회와 요청 처리가 순서대로 출력된다.|로그 임계값은 반환문에 영향을 주지 않아 두 경우 모두 같은 coffee 값이 응답된다.
+
+s8
+로그인 성공 시 이전의 보호된 요청 주소에 관계없이 /articles로 보내는 설정은?|defaultSuccessUrl("/articles", true)|loginPage("/articles")|logoutSuccessUrl("/articles")|requestMatchers("/articles")|invalidateHttpSession(true)|두 번째 인자 true는 저장된 요청보다 지정한 성공 URL을 우선하게 한다.
+java|교재에서 로그인·가입 경로에 인증 전 접근을 허용하는 메서드는?|http.authorizeHttpRequests(auth -> auth\n    .requestMatchers("/login", "/signup", "/user").«permitAll»()\n    .anyRequest().authenticated());|먼저 일치하는 공개 경로 규칙을 적용한다. 나머지는 인증된 사용자에게만 허용한다.
+UserDetails 구현에 대해 옳은 것만 고르시오.|110|getUsername()이 이메일을 반환할 수 있다.|isEnabled()가 true이면 사용 가능한 계정이다.|isAccountNonExpired()가 true이면 만료된 계정이다.|NonExpired는 만료되지 않았다는 뜻이다. 사용자명은 서비스가 선택한 식별자다.
+교재의 회원가입 서비스가 비밀번호를 저장하기 전에 사용하는 인코더 클래스명은?|BCryptPasswordEncoder|가입할 때 encode하고 인증 과정에서 입력값이 저장된 해시와 일치하는지 확인한다.
+java|로그인하지 않은 사용자가 /signup과 /articles를 차례로 열고 폼 로그인에 성공한다. 각 요청의 처리 결과를 설명하시오.|http.authorizeHttpRequests(auth -> auth\n    .requestMatchers("/login", "/signup").permitAll()\n    .anyRequest().authenticated());\nhttp.formLogin(form -> form.loginPage("/login")\n    .defaultSuccessUrl("/articles", true));|/signup은 permitAll 규칙과 일치해 인증 없이 접근할 수 있다.|/articles는 나머지 요청에 속해 인증이 필요하므로 브라우저가 로그인 화면으로 이동한다.|폼 로그인이 성공하면 지정한 /articles로 이동하며 인증 상태에서 접근할 수 있다.
+
+s8
+교재의 CSRF 비활성화 설정에서 GET /logout 요청을 컨트롤러보다 먼저 처리하는 필터는?|LogoutFilter|BasicAuthenticationFilter|AnonymousAuthenticationFilter|AuthorizationFilter|RequestCacheAwareFilter|등록된 로그아웃 경로를 필터가 먼저 처리하므로 같은 경로의 MVC 메서드에 도달하지 않을 수 있다.
+java|로그아웃할 때 기존 HTTP 세션을 무효화하는 설정 메서드를 채우시오.|http.logout(logout -> logout\n    .logoutSuccessUrl("/login")\n    .«invalidateHttpSession»(true));|성공 후 이동할 URL 설정과 세션을 무효화할지 결정하는 설정은 별개다.
+시큐리티의 요청 처리에 대해 옳은 것만 고르시오.|010|폼 로그인은 항상 컨트롤러에서 비밀번호를 직접 비교한다.|UsernamePasswordAuthenticationFilter는 폼 자격 증명을 읽는다.|authenticated()는 관리자 권한까지 확인한다.|필터와 인증 관리자가 폼 인증을 처리한다. authenticated()는 특정 역할을 요구하지 않는다.
+교재에서 폼 인증 요청을 넘겨받는 AuthenticationManager 인터페이스의 대표 구현체는?|ProviderManager|ProviderManager가 해당 인증 요청을 처리할 수 있는 AuthenticationProvider에 작업을 위임한다.
+java|같은 사용자가 가입하고 로그인하는 과정에서 이 코드와 getUsername()이 각각 어떤 역할을 하는지 설명하시오.|User user = User.builder()\n    .email(dto.getEmail())\n    .password(encoder.encode(dto.getPassword()))\n    .build();\nuserRepository.save(user);\n// User.getUsername()은 email을 반환한다.|가입 때 이메일과 인코딩한 비밀번호로 사용자를 만들고 저장한다.|로그인 폼의 username 값으로 이메일을 입력하면 사용자 조회 서비스가 해당 이메일을 찾는다.|인증 과정은 입력 비밀번호를 저장된 해시와 대조하고 이메일을 사용자 식별자로 사용한다.
+
+s9
+JWT를 발급한 주체와 토큰의 주체를 차례로 나타내는 클레임은?|iss, sub|sub, exp|iat, nbf|aud, jti|exp, iss|iss는 발급자, sub는 토큰의 대상이 되는 주체다. aud는 토큰을 수신할 대상을 뜻한다.
+java|유효 기간을 두 시간으로 정한 교재의 재발급 코드를 완성하시오.|return tokenProvider.generateToken(user, Duration.«ofHours»(2));|Duration.ofHours(2)는 2시간을 의미한다. 최초 로그인 때 생성하는 리프레시 토큰의 기간과 구분한다.
+JWT에 대한 설명 중 옳은 것만 고르시오.|101|헤더에는 토큰 타입을 나타내는 typ가 들어갈 수 있다.|서명이 있으면 페이로드 원문은 반드시 기밀로 유지된다.|exp는 만료 시각을 나타낸다.|서명은 무결성을 검증한다. 교재의 서명된 JWT에서 페이로드 인코딩은 암호화가 아니다.
+서로 다른 토큰을 구분하기 위한 JWT의 고유 식별자 클레임은?|jti|JWT ID를 뜻한다. 발급 시각을 뜻하는 iat와 구분한다.
+java|리프레시 토큰이 유효하지만 로그아웃으로 DB 행이 삭제된 경우와 행이 남은 경우를 비교하시오. 조회 실패 시 서비스가 예외를 던진다.|if (!tokenProvider.validToken(refreshToken)) {\n    throw new IllegalArgumentException("Unexpected token");\n}\nLong id = refreshTokenService.findByRefreshToken(refreshToken).getUserId();\nUser user = userService.findById(id);\nreturn tokenProvider.generateToken(user, Duration.ofHours(2));|두 경우 모두 토큰 유효성 검사를 통과한다.|행이 삭제되었다면 토큰 조회에서 예외가 발생해 사용자 조회와 발급으로 진행하지 못한다.|행과 사용자가 남아 있으면 사용자 ID로 회원을 찾고 2시간짜리 액세스 토큰을 생성한다.
+
+s9
+RefreshTokenRepository에서 findByUserId(Long userId)를 해석할 때 기준으로 삼는 것은?|엔티티의 userId 속성|DB 테이블 이름|JWT의 alg 값|요청 DTO의 클래스명|HTTP 헤더명|파생 쿼리는 엔티티의 속성 경로를 해석한다. 컬럼명 user_id와 자바 속성명 userId를 구분한다.
+java|액세스 토큰을 전달하는 표준 HTTP 요청 헤더 이름을 채우시오.|String header = request.getHeader("«Authorization»");\nString token = getAccessToken(header);|Authorization 헤더의 Bearer 접두어 뒤에 액세스 토큰이 온다.
+토큰 재발급 흐름에 대해 옳은 설명만 고르시오.|011|액세스 토큰은 반드시 리프레시 토큰보다 길게 유지한다.|교재의 재발급 서비스는 리프레시 토큰으로 사용자 ID를 찾는다.|유효하지 않은 토큰은 새 토큰 생성 전에 거절한다.|짧은 액세스 토큰과 더 오래 유지되는 리프레시 토큰을 구분한다. 검증과 조회를 모두 통과해야 발급한다.
+토큰의 수신 대상을 나타내는 JWT 클레임은?|aud|Audience의 약자로 토큰을 사용할 대상으로 의도한 서비스 등을 나타낸다.
+java|header가 "Bearer abc"이다. prefix가 "Bearer "일 때와 마지막 공백이 없을 때 반환값 차이와 검증에 미치는 영향을 설명하시오.|private String getAccessToken(String header, String prefix) {\n    if (header != null && header.startsWith(prefix)) {\n        return header.substring(prefix.length());\n    }\n    return null;\n}|두 접두어 모두 startsWith를 통과한다.|공백까지 포함하면 길이 7만큼 자르므로 abc가 반환된다. 공백을 빼면 길이 6만큼 잘라 앞에 공백이 남는다.|남은 공백이 원래 토큰 문자열을 바꾼다. 별도 정리가 없으면 유효한 토큰도 검증에 실패할 수 있다.
+
+s10
+인가 코드를 전달받는 등록된 콜백 주소를 지정하는 요청 파라미터는?|redirect_uri|client_secret|response_type|scope|grant_type|redirect_uri는 인가 결과를 전달할 주소다. scope는 요청하는 권한 범위다.
+java|교재의 JWT 설정에서 인증 상태를 HTTP 세션에 저장하지 않는 세션 정책을 채우시오.|http.sessionManagement(session ->\n    session.sessionCreationPolicy(SessionCreationPolicy.«STATELESS»));|요청마다 토큰을 기반으로 인증을 구성한다. 재발급을 위해 사용하는 DB 저장소와는 목적이 다르다.
+구글 로그인 성공 직후 처리에 대해 옳은 것만 고르시오.|110|리프레시 토큰을 사용자 ID에 연결해 저장한다.|token.js는 리디렉션 주소의 token 값을 읽는다.|블로그 JWT와 구글 인가 코드는 같은 값이다.|인가 코드는 구글과 교환하는 일회성 값이다. 블로그 자체의 토큰은 성공 핸들러가 별도로 발급한다.
+교재의 성공 핸들러가 리프레시 토큰 쿠키의 기간을 계산할 때 사용하는 시간 단위는?|초/second/seconds|Duration.toSeconds()로 변환해 쿠키의 maxAge에 전달한다.
+java|인증 정보가 없는 상태에서 /api/token, /api/articles, /articles를 요청했다. 다음 규칙이 각 경로에 어떤 영향을 미치는가?|http.authorizeHttpRequests(auth -> auth\n    .requestMatchers("/api/token").permitAll()\n    .requestMatchers("/api/**").authenticated()\n    .anyRequest().permitAll());|/api/token은 첫 규칙으로 접근이 허용된다. 실제 재발급에는 서비스의 토큰 검증이 필요하다.|/api/articles는 두 번째 규칙에 걸려 인증이 필요하다.|/articles는 마지막 규칙에 따라 화면에 접근할 수 있다. 화면 표시와 보호된 API 호출은 별개다.
+
+s10
+OAuth 역할 중 사용자 정보를 보관하고 허용된 접근 토큰에 따라 제공하는 주체는?|리소스 서버|리소스 오너|클라이언트 애플리케이션|인가 코드|리디렉션 URI|리소스 오너는 권한을 허용하는 사용자다. 리소스 서버가 보호된 데이터를 제공한다.
+java|토큰 인증 필터를 지정한 기준 필터보다 앞에 등록하는 메서드는?|http.«addFilterBefore»(tokenAuthenticationFilter(),\n    UsernamePasswordAuthenticationFilter.class);|두 번째 인자로 기준 필터 클래스를 지정하고 그보다 앞에서 토큰 인증을 수행한다.
+교재의 JWT 로그아웃에 대해 옳은 설명만 고르시오.|101|DB의 리프레시 토큰을 삭제한다.|발급되어 다른 곳에 남은 액세스 토큰도 그 즉시 자동으로 만료된다.|브라우저의 access_token도 정리한다.|리프레시 토큰을 없애면 추가 발급이 제한된다. 이미 발급된 액세스 토큰은 자체 만료 시간이 남을 수 있다.
+인가 코드를 토큰으로 교환할 때 grant_type에 전달하는 값을 쓰시오.|authorization_code|최초 인가 요청의 response_type=code와 토큰 교환 요청의 grant_type을 구분한다.
+java|같은 사용자가 처음 로그인할 때와 다시 로그인할 때 아래 코드의 저장 대상이 어떻게 달라지는가?|RefreshToken token = refreshTokenRepository.findByUserId(userId)\n    .map(entity -> entity.update(newToken))\n    .orElse(new RefreshToken(userId, newToken));\nrefreshTokenRepository.save(token);|사용자 ID로 저장된 토큰을 조회한다.|처음이면 Optional이 비어 있어 새 엔티티가 선택된다. 기존 행이 있으면 map이 기존 객체의 토큰 값을 변경한다.|save에는 선택된 객체가 전달된다. 재로그인 때 기존 사용자의 토큰을 갱신해 같은 사용자에게 행이 계속 쌓이지 않도록 한다.
+
+s11
+상세 화면을 두 번 방문한 뒤 조회 API를 한 번 호출했다. 과제 요구사항대로라면 새 글의 조회수는?|2|0|1|3|4|상세 화면을 열 때만 증가한다. API는 측정값을 확인하기 위해 읽기만 한다.
+java|검색어가 생략돼도 목록 요청을 받도록 속성값을 채우시오.|@GetMapping("/articles")\npublic String list(@RequestParam(required = «false») String keyword, Model model) {\n    return "articleList";\n}|필수 여부를 false로 설정하면 파라미터가 없는 경우도 처리할 수 있다.
+조회수 필드 추가 과정에서 옳은 내용을 고르시오.|011|상세 화면이 아닌 전체 목록을 볼 때마다 모든 글의 조회수를 올린다.|새 글의 조회수는 0이다.|기본값 없는 NOT NULL 컬럼이라면 초기 INSERT에도 조회수를 넣어야 한다.|과제는 상세 화면 열람만 집계한다. 초기화 SQL의 필수값을 빠뜨리면 앱 시작이 실패할 수 있다.
+제목 검색 폼과 두 목록 요청이 공통으로 사용하는 검색어 파라미터 이름은?|keyword|화면의 입력 필드 이름과 @RequestParam의 바인딩 이름이 일치해야 한다.
+java|전체 글의 제목이 스프링, 자바와 스프링, 자바일 때 keyword가 null, 빈 문자열, 스프링인 경우의 반환 건수를 설명하시오.|if (keyword == null ¦¦ keyword.isBlank()) {\n    return blogRepository.findAll();\n}\nreturn blogRepository.findByTitleContaining(keyword);|null은 첫 조건에서 참이 되어 isBlank를 호출하지 않고 글 3개를 반환한다.|빈 문자열은 isBlank가 참이므로 글 3개를 반환한다.|스프링은 제목 어디에나 해당 문구가 포함된 글을 찾으므로 앞의 두 글을 반환한다.
+
+s11
+DB의 author는 정상이고 상세 화면에도 보이지만 조회 API의 JSON에는 없다. 먼저 점검할 곳은?|API 응답 DTO의 author 필드와 변환 코드|검색창의 action|타임리프 제목 태그|조회수 증가 메서드|구글 콜백 주소|화면용 DTO와 API용 DTO는 각각 값을 옮긴다. DB에 저장돼도 응답으로 복사하지 않으면 빠질 수 있다.
+java|교재의 초기 SQL에서 조회 수를 저장하는 컬럼명을 소문자와 밑줄로 쓰시오.|@Column(name = "«view_count»", nullable = false)\nprivate int viewCount;|자바 필드는 카멜 표기지만 교재 SQL은 밑줄로 연결한 컬럼명을 쓴다.
+과제의 제목 검색 요구사항을 만족하는 설명은?|110|API와 화면 모두 검색어를 반영한다.|문자열 중간에 검색어가 있어도 해당 글을 찾는다.|검색어가 생략되면 반드시 빈 배열을 반환한다.|검색어가 없으면 전체 조회를 사용한다. 접두어 검색만으로는 중간과 끝의 일치를 찾지 못한다.
+교재에서 블로그 상세 화면의 작성자 정보를 담도록 확장한 뷰 응답 클래스명은?|ArticleViewResponse|서비스가 반환한 Article의 작성자를 상세 화면용 응답으로 복사해야 템플릿이 읽을 수 있다.
+java|아래 메서드를 상세 화면과 조회 API가 함께 사용한다. 새 글의 화면을 한 번 열고 API를 한 번 호출했을 때의 오류와 수정 방안을 설명하시오.|@Transactional\npublic Article findById(long id) {\n    Article article = blogRepository.findById(id).orElseThrow();\n    article.increaseViewCount();\n    return article;\n}|두 요청이 같은 변경 메서드를 호출하므로 각각 1씩 증가한다.|변경 감지로 두 요청의 수정이 반영돼 조회수는 2가 된다. 요구사항에 따른 값은 1이다.|조회 전용 메서드와 화면 전용 증가 메서드를 분리해 API에서는 값을 바꾸지 않는다.
+
+s12
+MyBatis가 SELECT 결과의 각 행을 어떤 자바 클래스로 옮길지 지정하는 속성은?|resultType|namespace|separator|item|test|resultType은 결과 행에 대응하는 타입이다. namespace는 매퍼 인터페이스에 대응한다.
+xml|각 ID 사이에 쉼표가 들어가도록 속성 이름을 완성하시오.|<foreach collection="ids" item="id"\n         open="(" «separator»="," close=")">\n    #{id}\n</foreach>|separator는 반복 항목 사이에만 들어간다. 양끝의 괄호는 open과 close가 담당한다.
+MyBatis 동적 SQL에 대해 옳은 것을 고르시오.|101|독립된 if 두 개가 모두 참이면 두 조각이 모두 붙을 수 있다.|choose는 모든 참인 when을 이어 붙인다.|set은 끝에 남는 쉼표를 정리할 수 있다.|choose는 처음 일치한 분기 하나를 선택한다. 여러 조건을 함께 반영하려면 독립적인 if를 쓴다.
+매퍼 XML의 루트 요소에서 인터페이스의 전체 경로를 지정하는 속성은?|namespace|namespace와 구문의 id가 함께 매퍼 메서드를 식별한다.
+xml|name과 email이 모두 있을 때와 모두 null일 때 생성되는 조건을 설명하시오.|<where>\n  <choose>\n    <when test="name != null">AND name = #{name}</when>\n    <when test="email != null">AND email = #{email}</when>\n    <otherwise>AND active = true</otherwise>\n  </choose>\n</where>|둘 다 있으면 첫 번째 when이 참이므로 name 조건만 남는다.|둘 다 없으면 otherwise의 active = true를 선택한다.|where가 맨 앞의 AND를 정리해 각각 WHERE name = ?와 WHERE active = true를 만든다.
+
+s12
+ids에 값이 세 개일 때 IN 목록의 값 자리에 들어갈 바인딩 표현식은?|#{id}|@{id}|*{id}|:id|?1|교재의 foreach는 현재 항목 이름을 id로 지정했다. #{id}가 각 항목을 바인딩한다.
+java|인터페이스를 MyBatis 매퍼로 표시하는 어노테이션을 완성하시오.|@«Mapper»\npublic interface UserMapper {\n    User findById(Long id);\n}|인터페이스의 메서드와 XML에서 같은 id를 가진 SQL을 연결한다.
+JPA와 MyBatis 비교에서 옳은 것을 고르시오.|010|MyBatis는 SQL을 작성할 수 없다.|기존 복잡한 SQL을 직접 활용하려면 MyBatis를 고려할 수 있다.|MyBatis에서 객체의 필드만 변경하면 변경 감지로 UPDATE가 실행된다.|MyBatis는 개발자가 정의한 SQL과 객체를 연결한다. 수정하려면 해당 UPDATE를 호출한다.
+choose 안에서 어느 when도 일치하지 않을 때 선택할 기본 분기 태그 이름은?|otherwise|조건이 없는 경우를 처리한다. 앞선 when이 선택되면 실행하지 않는다.
+xml|name만 전달되고 email이 null이면 어떤 SQL이 만들어지는가? 둘 다 null이면 어떤 문제가 생기는가?|UPDATE users\n<set>\n    <if test="name != null">name = #{name},</if>\n    <if test="email != null">email = #{email},</if>\n</set>\nWHERE id = #{id}|name만 있으면 이름 대입문을 선택하고 마지막 쉼표를 제거한다.|UPDATE users SET name = ? WHERE id = ?가 되어 지정한 행의 이름만 바꾼다.|둘 다 없으면 SET 절이 없어 SQL이 성립하지 않는다. 적어도 한 필드를 수정하는지 호출 전에 검사한다.
